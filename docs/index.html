@@ -1,0 +1,2766 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="https://img.icons8.com/liquid-glass/48/bard.png">
+  <title>AI Max - Ultimate Intelligence System</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+    }
+
+    /* ============================================ */
+    /* COSMIC BACKGROUND SYSTEM */
+    /* ============================================ */
+    body {
+      background: #000000;
+      color: #ffffff;
+      position: relative;
+    }
+
+    .cosmic-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at top, #1a0033 0%, #000000 50%, #000000 100%);
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .stars-layer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .nebula {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: float-nebula 20s infinite ease-in-out;
+    }
+
+    @keyframes float-nebula {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      33% { transform: translate(100px, -50px) scale(1.2); opacity: 0.5; }
+      66% { transform: translate(-80px, 80px) scale(0.9); opacity: 0.4; }
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+      animation: shoot 3s linear infinite;
+    }
+
+    @keyframes shoot {
+      0% {
+        transform: translateX(0) translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(-300px) translateY(300px);
+        opacity: 0;
+      }
+    }
+
+    .aurora {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0.3;
+      background: linear-gradient(
+        45deg,
+        rgba(0, 255, 255, 0.1) 0%,
+        rgba(255, 0, 255, 0.1) 25%,
+        rgba(255, 255, 0, 0.1) 50%,
+        rgba(0, 255, 128, 0.1) 75%,
+        rgba(128, 0, 255, 0.1) 100%
+      );
+      background-size: 400% 400%;
+      animation: aurora-flow 15s ease infinite;
+      filter: blur(60px);
+    }
+
+    @keyframes aurora-flow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .cosmic-dust {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 60% 70%, white, transparent),
+        radial-gradient(1px 1px at 50% 50%, white, transparent),
+        radial-gradient(1px 1px at 80% 10%, white, transparent),
+        radial-gradient(2px 2px at 90% 60%, white, transparent),
+        radial-gradient(1px 1px at 33% 80%, white, transparent);
+      background-size: 200% 200%;
+      background-position: 0% 0%;
+      animation: drift-dust 60s linear infinite;
+      opacity: 0.4;
+    }
+
+    @keyframes drift-dust {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    /* ============================================ */
+    /* ULTRA MODERN LOGIN SCREEN */
+    /* ============================================ */
+    .login-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .login-screen.hidden {
+      display: none;
+    }
+
+    .login-container {
+      position: relative;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(30px) saturate(180%);
+      border-radius: 32px;
+      padding: 70px 60px;
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 0 100px rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      max-width: 520px;
+      width: 90%;
+      animation: loginAppear 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden;
+    }
+
+    @keyframes loginAppear {
+      from {
+        opacity: 0;
+        transform: translateY(100px) scale(0.8) rotateX(20deg);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotateX(0);
+      }
+    }
+
+    .login-glow {
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      animation: rotate 10s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .login-logo-container {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 40px;
+    }
+
+    .login-logo {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ff0080, #ff8c00, #40e0d0);
+      border-radius: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 70px;
+      box-shadow: 
+        0 20px 60px rgba(255, 0, 128, 0.4),
+        0 0 0 10px rgba(255, 255, 255, 0.05),
+        inset 0 0 30px rgba(255, 255, 255, 0.2);
+      animation: logoFloat 3s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0) rotateZ(0deg); }
+      50% { transform: translateY(-20px) rotateZ(5deg); }
+    }
+
+    .logo-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: ringPulse 2s ease-out infinite;
+    }
+
+    .logo-ring:nth-child(1) {
+      width: 160px;
+      height: 160px;
+      animation-delay: 0s;
+    }
+
+    .logo-ring:nth-child(2) {
+      width: 180px;
+      height: 180px;
+      animation-delay: 0.5s;
+    }
+
+    .logo-ring:nth-child(3) {
+      width: 200px;
+      height: 200px;
+      animation-delay: 1s;
+    }
+
+    @keyframes ringPulse {
+      0% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(0.8);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+    }
+
+    .login-container h1 {
+      font-size: 38px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff, #a8edea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .login-container p {
+      text-align: center;
+      font-size: 17px;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 50px;
+      line-height: 1.6;
+      position: relative;
+      z-index: 2;
+    }
+
+    .input-wrapper {
+      position: relative;
+      margin-bottom: 25px;
+      z-index: 2;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 10px;
+      margin-right: 5px;
+    }
+
+    .input-icon {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 22px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 20px 60px 20px 20px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      color: white;
+      font-size: 17px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      font-family: inherit;
+      text-align: right;
+    }
+
+    .login-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .login-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .login-input[type="password"] {
+      letter-spacing: 3px;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 20px;
+      background: linear-gradient(135deg, #ff0080, #ff8c00);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 
+        0 10px 40px rgba(255, 0, 128, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+      z-index: 2;
+      margin-top: 10px;
+    }
+
+    .login-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .login-btn:hover::before {
+      left: 100%;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 
+        0 15px 50px rgba(255, 0, 128, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .login-btn:active {
+      transform: translateY(-2px);
+    }
+
+    .login-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .error-message {
+      background: rgba(239, 68, 68, 0.2);
+      border: 2px solid rgba(239, 68, 68, 0.5);
+      border-radius: 12px;
+      padding: 15px 20px;
+      color: #fca5a5;
+      font-size: 15px;
+      text-align: center;
+      margin-top: 20px;
+      display: none;
+      animation: shake 0.5s ease;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .admin-link {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 14px;
+    }
+
+    .admin-link a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+      padding-bottom: 2px;
+    }
+
+    .admin-link a:hover {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    /* ============================================ */
+    /* ADMIN PANEL */
+    /* ============================================ */
+    .admin-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1001;
+      display: none;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(10px);
+    }
+
+    .admin-panel.show {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .admin-header {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      padding: 30px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .admin-title {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .admin-title h1 {
+      font-size: 32px;
+      font-weight: 900;
+    }
+
+    .close-admin-btn {
+      background: rgba(239, 68, 68, 0.2);
+      border: 2px solid rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .close-admin-btn:hover {
+      background: rgba(239, 68, 68, 0.4);
+      transform: scale(1.05);
+    }
+
+    .admin-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 40px;
+    }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 0, 128, 0.5);
+      box-shadow: 0 10px 40px rgba(255, 0, 128, 0.3);
+    }
+
+    .stat-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .stat-value {
+      font-size: 42px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ff0080, #ff8c00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 16px;
+      color: #888;
+      font-weight: 600;
+    }
+
+    .admin-section-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .admin-chat-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 25px;
+      transition: all 0.3s ease;
+    }
+
+    .admin-chat-card:hover {
+      border-color: rgba(255, 0, 128, 0.4);
+      box-shadow: 0 8px 30px rgba(255, 0, 128, 0.2);
+    }
+
+    .chat-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .chat-card-info h3 {
+      font-size: 18px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .chat-card-meta {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: #888;
+    }
+
+    .chat-card-meta span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .expand-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .expand-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: scale(1.05);
+    }
+
+    .chat-messages-preview {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .chat-messages-preview.expanded {
+      max-height: 1000px;
+    }
+
+    .admin-message {
+      padding: 12px 18px;
+      margin: 8px 0;
+      border-radius: 12px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .admin-message.user {
+      background: rgba(102, 126, 234, 0.2);
+      border-right: 3px solid #667eea;
+    }
+
+    .admin-message.ai {
+      background: rgba(255, 0, 128, 0.2);
+      border-right: 3px solid #ff0080;
+    }
+
+    .no-chats {
+      text-align: center;
+      padding: 80px 20px;
+      color: #666;
+      font-size: 18px;
+    }
+
+    .no-chats-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    /* ============================================ */
+    /* MAIN APP CONTAINER */
+    /* ============================================ */
+    .app-container {
+      display: flex;
+      height: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .app-container.hidden {
+      display: none;
+    }
+
+    /* ============================================ */
+    /* PREMIUM SIDEBAR */
+    /* ============================================ */
+    .sidebar {
+      width: 320px;
+      background: rgba(20, 20, 30, 0.95);
+      backdrop-filter: blur(20px);
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 4px 0 30px rgba(0, 0, 0, 0.5);
+      position: relative;
+      z-index: 100;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidebar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(180deg, 
+        transparent 0%, 
+        rgba(255, 0, 128, 0.5) 50%, 
+        transparent 100%);
+    }
+
+    .sidebar-header {
+      padding: 30px 25px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .user-card {
+      background: linear-gradient(135deg, rgba(255, 0, 128, 0.1), rgba(64, 224, 208, 0.1));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .user-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: right 0.5s;
+    }
+
+    .user-card:hover::before {
+      right: 100%;
+    }
+
+    .user-card:hover {
+      transform: translateX(-5px);
+      border-color: rgba(255, 0, 128, 0.5);
+      box-shadow: 0 8px 30px rgba(255, 0, 128, 0.2);
+    }
+
+    .user-avatar {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff0080, #ff8c00);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 5px 20px rgba(255, 0, 128, 0.4);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .user-avatar::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      background: #10b981;
+      border: 3px solid rgba(20, 20, 30, 0.95);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    }
+
+    .user-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .user-info h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-info p {
+      font-size: 13px;
+      color: #10b981;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .new-chat-btn {
+      width: 100%;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, #ff0080, #ff8c00);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 8px 25px rgba(255, 0, 128, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .new-chat-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .new-chat-btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .new-chat-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(255, 0, 128, 0.5);
+    }
+
+    .new-chat-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #888;
+      padding: 20px 25px 12px;
+      font-weight: 700;
+    }
+
+    .chat-history {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 15px 20px;
+    }
+
+    .chat-history::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .chat-history::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .chat-history::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+    }
+
+    .chat-history::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .chat-item {
+      padding: 14px 18px;
+      margin: 6px 0;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chat-item::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 0, 128, 0.1));
+      transition: width 0.3s ease;
+    }
+
+    .chat-item:hover::before {
+      width: 100%;
+    }
+
+    .chat-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 0, 128, 0.3);
+      transform: translateX(-5px);
+    }
+
+    .chat-item.active {
+      background: linear-gradient(135deg, rgba(255, 0, 128, 0.15), rgba(255, 140, 0, 0.15));
+      border-color: rgba(255, 0, 128, 0.5);
+      box-shadow: 0 4px 20px rgba(255, 0, 128, 0.2);
+    }
+
+    .chat-item-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .chat-item-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-item-title {
+      font-size: 14px;
+      color: #ffffff;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .chat-item-time {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .chat-item-delete {
+      opacity: 0;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #ef4444;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .chat-item:hover .chat-item-delete {
+      opacity: 1;
+    }
+
+    .chat-item-delete:hover {
+      background: rgba(239, 68, 68, 0.4);
+      transform: scale(1.1);
+    }
+
+    .sidebar-footer {
+      padding: 20px 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logout-btn {
+      width: 100%;
+      padding: 14px;
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .logout-btn:hover {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: rgba(239, 68, 68, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.2);
+    }
+
+    /* ============================================ */
+    /* MAIN CONTENT AREA */
+    /* ============================================ */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .top-bar {
+      background: rgba(20, 20, 30, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 25px 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      width: 45px;
+      height: 45px;
+      border-radius: 12px;
+      font-size: 22px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .menu-toggle:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: scale(1.05);
+    }
+
+    .app-logo {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #ff0080, #ff8c00);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 6px 20px rgba(255, 0, 128, 0.4);
+      animation: logoSpin 10s linear infinite;
+    }
+
+    @keyframes logoSpin {
+      0%, 90%, 100% { transform: rotateY(0deg); }
+      95% { transform: rotateY(180deg); }
+    }
+
+    .app-info h1 {
+      font-size: 24px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ff0080, #ff8c00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 2px;
+    }
+
+    .app-info p {
+      font-size: 13px;
+      color: #888;
+    }
+
+    .status-bar {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .status-chip {
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .status-chip:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+      animation: dotPulse 2s infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ============================================ */
+    /* CHAT AREA */
+    /* ============================================ */
+    .chat-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .chat-area::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .chat-area::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .chat-area::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+    }
+
+    /* ============================================ */
+    /* WELCOME SCREEN */
+    /* ============================================ */
+    .welcome-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+      padding: 60px 40px;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .welcome-icon {
+      font-size: 120px;
+      margin-bottom: 40px;
+      animation: welcomeBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes welcomeBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(10deg); }
+    }
+
+    .welcome-screen h2 {
+      font-size: 48px;
+      font-weight: 900;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #ff0080, #ff8c00, #40e0d0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .welcome-screen p {
+      font-size: 20px;
+      color: #aaa;
+      max-width: 700px;
+      line-height: 1.7;
+      margin-bottom: 50px;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    .quick-action-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px 25px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quick-action-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255, 0, 128, 0.1), rgba(64, 224, 208, 0.1));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .quick-action-card:hover::before {
+      opacity: 1;
+    }
+
+    .quick-action-card:hover {
+      transform: translateY(-10px) scale(1.05);
+      border-color: rgba(255, 0, 128, 0.5);
+      box-shadow: 
+        0 20px 60px rgba(255, 0, 128, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .quick-action-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .quick-action-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .quick-action-desc {
+      font-size: 13px;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    /* ============================================ */
+    /* MESSAGE BUBBLES */
+    /* ============================================ */
+    .message-wrapper {
+      display: flex;
+      gap: 20px;
+      animation: messageSlide 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      max-width: 1000px;
+    }
+
+    @keyframes messageSlide {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .message-wrapper.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .message-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .message-wrapper.user .message-avatar {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .message-wrapper.ai .message-avatar {
+      background: linear-gradient(135deg, #ff0080, #ff8c00);
+      animation: aiGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes aiGlow {
+      0%, 100% { box-shadow: 0 6px 20px rgba(255, 0, 128, 0.4); }
+      50% { box-shadow: 0 6px 30px rgba(255, 140, 0, 0.6); }
+    }
+
+    .message-bubble {
+      background: rgba(40, 40, 55, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 20px 25px;
+      border-radius: 20px;
+      max-width: 650px;
+      line-height: 1.8;
+      font-size: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      word-wrap: break-word;
+      position: relative;
+    }
+
+    .message-wrapper.user .message-bubble {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .message-bubble::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      width: 0;
+      height: 0;
+      border: 10px solid transparent;
+    }
+
+    .message-wrapper.ai .message-bubble::before {
+      right: -18px;
+      border-right-color: rgba(40, 40, 55, 0.9);
+    }
+
+    .message-wrapper.user .message-bubble::before {
+      left: -18px;
+      border-left-color: #667eea;
+    }
+
+    .typing-indicator-wrapper {
+      display: flex;
+      gap: 20px;
+      animation: messageSlide 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .typing-bubble {
+      background: rgba(40, 40, 55, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 20px 30px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      gap: 8px;
+    }
+
+    .typing-dot {
+      width: 12px;
+      height: 12px;
+      background: linear-gradient(135deg, #ff0080, #ff8c00);
+      border-radius: 50%;
+      animation: typingBounce 1.4s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(1) { animation-delay: 0s; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.7; }
+      30% { transform: translateY(-15px); opacity: 1; }
+    }
+
+    /* ============================================ */
+    /* INPUT SECTION */
+    /* ============================================ */
+    .input-section {
+      padding: 30px 40px 40px;
+      background: rgba(20, 20, 30, 0.95);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .input-box {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: rgba(40, 40, 55, 0.9);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .input-box:focus-within {
+      border-color: rgba(255, 0, 128, 0.5);
+      box-shadow: 
+        0 8px 30px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(255, 0, 128, 0.2);
+    }
+
+    #messageInput {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 16px;
+      padding: 12px 16px;
+      outline: none;
+      resize: none;
+      max-height: 200px;
+      font-family: inherit;
+      line-height: 1.6;
+    }
+
+    #messageInput::placeholder {
+      color: #666;
+    }
+
+    .input-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .input-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-size: 22px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #sendBtn {
+      background: linear-gradient(135deg, #ff0080, #ff8c00);
+      color: white;
+      box-shadow: 0 6px 20px rgba(255, 0, 128, 0.4);
+    }
+
+    #sendBtn:hover:not(:disabled) {
+      transform: scale(1.1) rotate(15deg);
+      box-shadow: 0 8px 30px rgba(255, 0, 128, 0.6);
+    }
+
+    #sendBtn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ============================================ */
+    /* MOBILE OVERLAY */
+    /* ============================================ */
+    .mobile-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      z-index: 99;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .mobile-overlay.active {
+      display: block;
+    }
+
+    /* ============================================ */
+    /* RESPONSIVE DESIGN */
+    /* ============================================ */
+    @media (max-width: 1024px) {
+      .sidebar {
+        width: 280px;
+      }
+
+      .chat-area {
+        padding: 30px 25px;
+      }
+
+      .input-section {
+        padding: 25px 25px 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        right: 0;
+        top: 0;
+        height: 100%;
+        transform: translateX(100%);
+        z-index: 101;
+      }
+
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+
+      .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .top-bar {
+        padding: 20px 20px;
+      }
+
+      .app-logo {
+        width: 45px;
+        height: 45px;
+        font-size: 24px;
+      }
+
+      .app-info h1 {
+        font-size: 20px;
+      }
+
+      .status-bar {
+        display: none;
+      }
+
+      .chat-area {
+        padding: 25px 15px;
+      }
+
+      .welcome-screen {
+        padding: 40px 20px;
+      }
+
+      .welcome-icon {
+        font-size: 80px;
+      }
+
+      .welcome-screen h2 {
+        font-size: 32px;
+      }
+
+      .welcome-screen p {
+        font-size: 16px;
+      }
+
+      .quick-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .message-bubble {
+        max-width: 100%;
+        font-size: 15px;
+        padding: 16px 20px;
+      }
+
+      .input-section {
+        padding: 20px 15px 25px;
+      }
+
+      .input-box {
+        border-radius: 16px;
+      }
+
+      #messageInput {
+        font-size: 15px;
+      }
+
+      .login-container {
+        padding: 50px 35px;
+      }
+
+      .login-logo-container {
+        width: 110px;
+        height: 110px;
+      }
+
+      .login-logo {
+        font-size: 55px;
+      }
+
+      .login-container h1 {
+        font-size: 30px;
+      }
+
+      .admin-header {
+        padding: 25px 20px;
+      }
+
+      .admin-title h1 {
+        font-size: 24px;
+      }
+
+      .admin-content {
+        padding: 25px 20px;
+      }
+
+      .admin-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .top-bar {
+        padding: 15px;
+      }
+
+      .app-info h1 {
+        font-size: 18px;
+      }
+
+      .app-info p {
+        font-size: 12px;
+      }
+
+      .welcome-icon {
+        font-size: 60px;
+        margin-bottom: 30px;
+      }
+
+      .welcome-screen h2 {
+        font-size: 26px;
+      }
+
+      .welcome-screen p {
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+
+      .quick-action-card {
+        padding: 25px 20px;
+      }
+
+      .quick-action-icon {
+        font-size: 40px;
+      }
+
+      .login-container {
+        padding: 40px 25px;
+      }
+
+      .login-container h1 {
+        font-size: 26px;
+      }
+
+      .login-container p {
+        font-size: 15px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- ============================================ --> <!-- COSMIC BACKGROUND --> <!-- ============================================ -->
+  <div class="cosmic-background">
+   <div class="aurora"></div>
+   <div class="cosmic-dust"></div>
+   <div class="stars-layer" id="starsLayer"></div>
+  </div><!-- ============================================ --> <!-- LOGIN SCREEN --> <!-- ============================================ -->
+  <div class="login-screen" id="loginScreen">
+   <div class="login-container">
+    <div class="login-glow"></div>
+    <div class="login-logo-container">
+     <div class="logo-ring"></div>
+     <div class="logo-ring"></div>
+     <div class="logo-ring"></div>
+     <div class="login-logo">
+      🚀
+     </div>
+    </div>
+    <h1 id="welcomeTitle">به AI Max خوش آمدید</h1>
+    <p id="welcomeSubtitle">قدرتمندترین هوش مصنوعی که به همه چیز جواب میده</p>
+    <form id="loginForm">
+     <div class="input-wrapper"><label for="emailInput" class="input-label">📧 ایمیل (Gmail)</label> <span class="input-icon">📧</span> <input type="email" class="login-input" id="emailInput" placeholder="example@gmail.com" autocomplete="email" required>
+     </div>
+     <div class="input-wrapper"><label for="passwordInput" class="input-label">🔒 رمز عبور</label> <span class="input-icon">🔒</span> <input type="password" class="login-input" id="passwordInput" placeholder="رمز عبور خود را وارد کنید" autocomplete="current-password" required>
+     </div>
+     <div class="error-message" id="errorMessage"></div><button type="submit" class="login-btn" id="loginBtn"> <span id="loginBtnText">ورود به سیستم</span> </button>
+    </form>
+    <div class="admin-link"><a href="#" id="adminLoginLink">🔐 ورود مدیر سیستم</a>
+    </div>
+   </div>
+  </div><!-- ============================================ --> <!-- ADMIN PANEL --> <!-- ============================================ -->
+  <div class="admin-panel" id="adminPanel">
+   <div class="admin-header">
+    <div class="admin-title"><span style="font-size: 42px;">👨‍💼</span>
+     <h1>پنل مدیریت AI Max</h1>
+    </div><button class="close-admin-btn" id="closeAdminBtn">بستن پنل</button>
+   </div>
+   <div class="admin-content">
+    <div class="admin-stats">
+     <div class="stat-card">
+      <div class="stat-icon">
+       💬
+      </div>
+      <div class="stat-value" id="totalChatsCount">
+       0
+      </div>
+      <div class="stat-label">
+       کل گفتگوها
+      </div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-icon">
+       👥
+      </div>
+      <div class="stat-value" id="uniqueUsersCount">
+       0
+      </div>
+      <div class="stat-label">
+       کاربران فعال
+      </div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-icon">
+       💌
+      </div>
+      <div class="stat-value" id="totalMessagesCount">
+       0
+      </div>
+      <div class="stat-label">
+       کل پیام‌ها
+      </div>
+     </div>
+    </div>
+    <h2 class="admin-section-title"><span>📊</span> <span>تمام گفتگوهای کاربران</span></h2>
+    <div class="chat-grid" id="adminChatGrid">
+     <div class="no-chats">
+      <div class="no-chats-icon">
+       📭
+      </div>
+      <div>
+       هنوز هیچ گفتگویی ثبت نشده است
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- ============================================ --> <!-- MAIN APP --> <!-- ============================================ -->
+  <div class="app-container hidden" id="appContainer">
+   <div class="mobile-overlay" id="mobileOverlay"></div><!-- ============================================ --> <!-- SIDEBAR --> <!-- ============================================ -->
+   <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+     <div class="user-card">
+      <div class="user-avatar">
+       👨‍🚀
+      </div>
+      <div class="user-info">
+       <h3 id="userName">کاربر</h3>
+       <p id="userEmail"><span>●</span> <span>آنلاین</span></p>
+      </div>
+     </div><button class="new-chat-btn" id="newChatBtn"> <span>✨</span> <span>گفتگوی جدید</span> </button>
+    </div>
+    <div class="section-title">
+     تاریخچه گفتگوها
+    </div>
+    <div class="chat-history" id="chatHistory"></div>
+    <div class="sidebar-footer"><button class="logout-btn" id="logoutBtn"> <span>🚪</span> <span>خروج از حساب</span> </button>
+    </div>
+   </aside><!-- ============================================ --> <!-- MAIN CONTENT --> <!-- ============================================ -->
+   <main class="main-content">
+    <header class="top-bar">
+     <div class="top-bar-left"><button class="menu-toggle" id="menuToggle">☰</button>
+      <div class="app-logo">
+       🤖
+      </div>
+      <div class="app-info">
+       <h1 id="appTitle">AI Max</h1>
+       <p>هوش مصنوعی پیشرفته</p>
+      </div>
+     </div>
+     <div class="status-bar">
+      <div class="status-chip"><span class="status-dot"></span> <span>آنلاین</span>
+      </div>
+      <div class="status-chip" id="weatherChip"><span>🌤️</span> <span id="weatherText">در حال بارگذاری...</span>
+      </div>
+     </div>
+    </header>
+    <div class="chat-area" id="chatArea">
+     <div class="welcome-screen" id="welcomeScreen">
+      <div class="welcome-icon">
+       🤖
+      </div>
+      <h2>سلام! من AI Max هستم</h2>
+      <p>یک هوش مصنوعی فوق‌العاده قدرتمند که می‌تونم به هر سوالی جواب بدم! از قیمت دلار و بیت کوین گرفته تا آب و هوا، ریاضی، برنامه‌نویسی، تاریخ، علم و هر چیزی که فکرشو بکنی!</p>
+      <div class="quick-actions">
+       <div class="quick-action-card" data-prompt="سلام! خوبی؟"><span class="quick-action-icon">👋</span>
+        <div class="quick-action-title">
+         سلام بگو
+        </div>
+        <div class="quick-action-desc">
+         با AI Max چت کن
+        </div>
+       </div>
+       <div class="quick-action-card" data-prompt="قیمت دلار و بیت کوین چنده؟"><span class="quick-action-icon">💰</span>
+        <div class="quick-action-title">
+         قیمت ارزها
+        </div>
+        <div class="quick-action-desc">
+         دلار، بیت کوین، طلا و...
+        </div>
+       </div>
+       <div class="quick-action-card" data-prompt="آب و هوا چطوره؟"><span class="quick-action-icon">🌤️</span>
+        <div class="quick-action-title">
+         آب و هوا
+        </div>
+        <div class="quick-action-desc">
+         وضعیت فعلی آب و هوا
+        </div>
+       </div>
+       <div class="quick-action-card" data-prompt="یه مسئله ریاضی حل کن: 573 × 829 = ؟"><span class="quick-action-icon">🧮</span>
+        <div class="quick-action-title">
+         محاسبات ریاضی
+        </div>
+        <div class="quick-action-desc">
+         حل مسائل پیچیده
+        </div>
+       </div>
+       <div class="quick-action-card" data-prompt="زمین چه قدر قدیمیه؟"><span class="quick-action-icon">🌍</span>
+        <div class="quick-action-title">
+         دانش علمی
+        </div>
+        <div class="quick-action-desc">
+         سوالات علمی و تاریخی
+        </div>
+       </div>
+       <div class="quick-action-card" data-prompt="چجوری یه سایت بسازم؟"><span class="quick-action-icon">💻</span>
+        <div class="quick-action-title">
+         برنامه‌نویسی
+        </div>
+        <div class="quick-action-desc">
+         آموزش کدنویسی
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="input-section">
+     <div class="input-box"><textarea id="messageInput" placeholder="هر سوالی که داری بپرس..." rows="1"></textarea>
+      <div class="input-actions"><button class="input-btn" id="sendBtn">➤</button>
+      </div>
+     </div>
+    </div>
+   </main>
+  </div>
+  <script>
+    // ============================================
+    // CONFIGURATION
+    // ============================================
+    const defaultConfig = {
+      app_title: "AI Max",
+      ai_name: "AI Max",
+      creator_name: "پرهام",
+      welcome_title: "به AI Max خوش آمدید",
+      welcome_subtitle: "قدرتمندترین هوش مصنوعی که به همه چیز جواب میده",
+      login_button_text: "ورود به سیستم"
+    };
+
+    // Admin credentials (hardcoded for demo)
+    const ADMIN_EMAIL = "admin@aimax.com";
+    const ADMIN_PASSWORD = "admin123";
+
+    // ============================================
+    // STATE MANAGEMENT
+    // ============================================
+    let currentUser = null;
+    let currentUserEmail = null;
+    let currentChatId = null;
+    let allChats = [];
+    let isTyping = false;
+    let userLocation = null;
+    let isAdmin = false;
+
+    // ============================================
+    // DOM ELEMENTS
+    // ============================================
+    const loginScreen = document.getElementById('loginScreen');
+    const appContainer = document.getElementById('appContainer');
+    const loginForm = document.getElementById('loginForm');
+    const emailInput = document.getElementById('emailInput');
+    const passwordInput = document.getElementById('passwordInput');
+    const errorMessage = document.getElementById('errorMessage');
+    const adminLoginLink = document.getElementById('adminLoginLink');
+    const adminPanel = document.getElementById('adminPanel');
+    const closeAdminBtn = document.getElementById('closeAdminBtn');
+    const sidebar = document.getElementById('sidebar');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    const menuToggle = document.getElementById('menuToggle');
+    const userName = document.getElementById('userName');
+    const userEmail = document.getElementById('userEmail');
+    const chatArea = document.getElementById('chatArea');
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const messageInput = document.getElementById('messageInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const newChatBtn = document.getElementById('newChatBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const chatHistory = document.getElementById('chatHistory');
+    const weatherText = document.getElementById('weatherText');
+
+    // ============================================
+    // ELEMENT SDK INTEGRATION
+    // ============================================
+    async function onConfigChange(config) {
+      document.getElementById('appTitle').textContent = config.app_title || defaultConfig.app_title;
+      document.getElementById('welcomeTitle').textContent = config.welcome_title || defaultConfig.welcome_title;
+      document.getElementById('welcomeSubtitle').textContent = config.welcome_subtitle || defaultConfig.welcome_subtitle;
+      document.getElementById('loginBtnText').textContent = config.login_button_text || defaultConfig.login_button_text;
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: () => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["app_title", config.app_title || defaultConfig.app_title],
+          ["ai_name", config.ai_name || defaultConfig.ai_name],
+          ["creator_name", config.creator_name || defaultConfig.creator_name],
+          ["welcome_title", config.welcome_title || defaultConfig.welcome_title],
+          ["welcome_subtitle", config.welcome_subtitle || defaultConfig.welcome_subtitle],
+          ["login_button_text", config.login_button_text || defaultConfig.login_button_text]
+        ])
+      });
+    }
+
+    // ============================================
+    // DATA SDK INTEGRATION
+    // ============================================
+    const dataHandler = {
+      onDataChanged(data) {
+        allChats = data.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        
+        if (!isAdmin) {
+          renderChatHistory();
+          
+          if (currentChatId) {
+            const chat = allChats.find(c => c.chat_id === currentChatId);
+            if (chat) {
+              loadChatMessages(chat);
+            }
+          }
+        } else {
+          renderAdminPanel();
+        }
+      }
+    };
+
+    (async () => {
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error("Data SDK initialization failed");
+        }
+      }
+    })();
+
+    // ============================================
+    // BACKGROUND ANIMATION SYSTEM
+    // ============================================
+    function createStars() {
+      const starsLayer = document.getElementById('starsLayer');
+      
+      for (let i = 0; i < 150; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.width = Math.random() * 3 + 'px';
+        star.style.height = star.style.width;
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        starsLayer.appendChild(star);
+      }
+
+      for (let i = 0; i < 5; i++) {
+        const nebula = document.createElement('div');
+        nebula.className = 'nebula';
+        nebula.style.width = Math.random() * 400 + 200 + 'px';
+        nebula.style.height = nebula.style.width;
+        nebula.style.left = Math.random() * 100 + '%';
+        nebula.style.top = Math.random() * 100 + '%';
+        
+        const colors = [
+          'radial-gradient(circle, rgba(255, 0, 128, 0.2), transparent)',
+          'radial-gradient(circle, rgba(64, 224, 208, 0.2), transparent)',
+          'radial-gradient(circle, rgba(138, 43, 226, 0.2), transparent)',
+          'radial-gradient(circle, rgba(255, 215, 0, 0.2), transparent)',
+        ];
+        
+        nebula.style.background = colors[i % colors.length];
+        nebula.style.animationDelay = Math.random() * 5 + 's';
+        starsLayer.appendChild(nebula);
+      }
+
+      setInterval(() => {
+        const shootingStar = document.createElement('div');
+        shootingStar.className = 'shooting-star';
+        shootingStar.style.left = Math.random() * 100 + '%';
+        shootingStar.style.top = Math.random() * 50 + '%';
+        starsLayer.appendChild(shootingStar);
+        
+        setTimeout(() => shootingStar.remove(), 3000);
+      }, 4000);
+    }
+
+    createStars();
+
+    // ============================================
+    // WEATHER & LOCATION SERVICES
+    // ============================================
+    async function getUserLocation() {
+      try {
+        const position = await new Promise((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject);
+        });
+        
+        userLocation = {
+          lat: position.coords.latitude,
+          lon: position.coords.longitude
+        };
+        
+        await updateWeather();
+      } catch (error) {
+        weatherText.textContent = 'غیرفعال';
+      }
+    }
+
+    async function updateWeather() {
+      if (!userLocation) {
+        weatherText.textContent = 'غیرفعال';
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${userLocation.lat}&longitude=${userLocation.lon}&current_weather=true`
+        );
+        const data = await response.json();
+        const temp = Math.round(data.current_weather.temperature);
+        weatherText.textContent = `${temp}°C`;
+      } catch (error) {
+        weatherText.textContent = 'خطا';
+      }
+    }
+
+    // ============================================
+    // CURRENCY & CRYPTO PRICE SERVICES
+    // ============================================
+    async function getDollarPrice() {
+      try {
+        const response = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
+        const data = await response.json();
+        const irr = data.rates.IRR || 520000;
+        return Math.round(irr / 10);
+      } catch (error) {
+        return 52000;
+      }
+    }
+
+    async function getBitcoinPrice() {
+      try {
+        const response = await fetch('https://api.coindesk.com/v1/bpi/currentprice/USD.json');
+        const data = await response.json();
+        return Math.round(data.bpi.USD.rate_float);
+      } catch (error) {
+        return 45000;
+      }
+    }
+
+    async function getGoldPrice() {
+      return Math.round(2000 + Math.random() * 100);
+    }
+
+    // ============================================
+    // LOGIN SYSTEM
+    // ============================================
+    loginForm.addEventListener('submit', handleLogin);
+
+    function handleLogin(e) {
+      e.preventDefault();
+      
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
+      
+      if (!email || !password) {
+        showError('لطفاً تمام فیلدها را پر کنید');
+        return;
+      }
+
+      if (!email.includes('@')) {
+        showError('لطفاً یک ایمیل معتبر وارد کنید');
+        return;
+      }
+
+      currentUser = email.split('@')[0];
+      currentUserEmail = email;
+      userName.textContent = currentUser;
+      userEmail.innerHTML = `<span>●</span><span>${email}</span>`;
+      
+      loginScreen.classList.add('hidden');
+      appContainer.classList.remove('hidden');
+      getUserLocation();
+      messageInput.focus();
+      
+      emailInput.value = '';
+      passwordInput.value = '';
+      errorMessage.classList.remove('show');
+    }
+
+    function showError(message) {
+      errorMessage.textContent = message;
+      errorMessage.classList.add('show');
+      
+      setTimeout(() => {
+        errorMessage.classList.remove('show');
+      }, 4000);
+    }
+
+    // ============================================
+    // ADMIN LOGIN SYSTEM
+    // ============================================
+    adminLoginLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
+      
+      if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+        isAdmin = true;
+        loginScreen.classList.add('hidden');
+        adminPanel.classList.add('show');
+        renderAdminPanel();
+      } else {
+        showError('برای ورود به پنل مدیریت از اطلاعات admin@aimax.com / admin123 استفاده کنید');
+      }
+    });
+
+    closeAdminBtn.addEventListener('click', () => {
+      isAdmin = false;
+      adminPanel.classList.remove('show');
+      loginScreen.classList.remove('hidden');
+      emailInput.value = '';
+      passwordInput.value = '';
+    });
+
+    // ============================================
+    // ADMIN PANEL FUNCTIONS
+    // ============================================
+    function renderAdminPanel() {
+      const totalChats = allChats.length;
+      const uniqueUsers = new Set(allChats.map(c => c.user_email)).size;
+      let totalMessages = 0;
+      
+      allChats.forEach(chat => {
+        try {
+          const messages = JSON.parse(chat.messages);
+          totalMessages += messages.length;
+        } catch (e) {}
+      });
+
+      document.getElementById('totalChatsCount').textContent = totalChats;
+      document.getElementById('uniqueUsersCount').textContent = uniqueUsers;
+      document.getElementById('totalMessagesCount').textContent = totalMessages;
+
+      const adminChatGrid = document.getElementById('adminChatGrid');
+      
+      if (allChats.length === 0) {
+        adminChatGrid.innerHTML = `
+          <div class="no-chats">
+            <div class="no-chats-icon">📭</div>
+            <div>هنوز هیچ گفتگویی ثبت نشده است</div>
+          </div>
+        `;
+        return;
+      }
+
+      adminChatGrid.innerHTML = '';
+      
+      allChats.forEach(chat => {
+        const card = document.createElement('div');
+        card.className = 'admin-chat-card';
+        
+        let messages = [];
+        let messageCount = 0;
+        try {
+          messages = JSON.parse(chat.messages);
+          messageCount = messages.length;
+        } catch (e) {}
+
+        const cardId = 'chat-preview-' + chat.chat_id;
+        
+        card.innerHTML = `
+          <div class="chat-card-header">
+            <div class="chat-card-info">
+              <h3>${chat.title}</h3>
+              <div class="chat-card-meta">
+                <span>👤 ${chat.user_email}</span>
+                <span>💬 ${messageCount} پیام</span>
+                <span>📅 ${formatTime(chat.timestamp)}</span>
+              </div>
+            </div>
+            <button class="expand-btn" onclick="toggleChatPreview('${cardId}')">
+              مشاهده پیام‌ها
+            </button>
+          </div>
+          <div class="chat-messages-preview" id="${cardId}">
+            ${messages.map(msg => `
+              <div class="admin-message ${msg.type}">
+                <strong>${msg.type === 'user' ? 'کاربر' : 'AI Max'}:</strong> ${msg.text}
+              </div>
+            `).join('')}
+          </div>
+        `;
+        
+        adminChatGrid.appendChild(card);
+      });
+    }
+
+    window.toggleChatPreview = function(id) {
+      const preview = document.getElementById(id);
+      preview.classList.toggle('expanded');
+    };
+
+    // ============================================
+    // LOGOUT SYSTEM
+    // ============================================
+    logoutBtn.addEventListener('click', () => {
+      currentUser = null;
+      currentUserEmail = null;
+      currentChatId = null;
+      appContainer.classList.add('hidden');
+      loginScreen.classList.remove('hidden');
+      emailInput.value = '';
+      passwordInput.value = '';
+      resetChat();
+    });
+
+    // ============================================
+    // MOBILE MENU SYSTEM
+    // ============================================
+    menuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('mobile-open');
+      mobileOverlay.classList.toggle('active');
+    });
+
+    mobileOverlay.addEventListener('click', () => {
+      sidebar.classList.remove('mobile-open');
+      mobileOverlay.classList.remove('active');
+    });
+
+    // ============================================
+    // CHAT MANAGEMENT SYSTEM
+    // ============================================
+    newChatBtn.addEventListener('click', () => {
+      currentChatId = 'chat_' + Date.now();
+      resetChat();
+      closeMobileMenu();
+      messageInput.focus();
+    });
+
+    function closeMobileMenu() {
+      sidebar.classList.remove('mobile-open');
+      mobileOverlay.classList.remove('active');
+    }
+
+    function resetChat() {
+      chatArea.innerHTML = `
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-icon">🤖</div>
+          <h2>سلام! من AI Max هستم</h2>
+          <p>یک هوش مصنوعی فوق‌العاده قدرتمند که می‌تونم به هر سوالی جواب بدم! از قیمت دلار و بیت کوین گرفته تا آب و هوا، ریاضی، برنامه‌نویسی، تاریخ، علم و هر چیزی که فکرشو بکنی!</p>
+          <div class="quick-actions">
+            <div class="quick-action-card" data-prompt="سلام! خوبی؟">
+              <span class="quick-action-icon">👋</span>
+              <div class="quick-action-title">سلام بگو</div>
+              <div class="quick-action-desc">با AI Max چت کن</div>
+            </div>
+            <div class="quick-action-card" data-prompt="قیمت دلار و بیت کوین چنده؟">
+              <span class="quick-action-icon">💰</span>
+              <div class="quick-action-title">قیمت ارزها</div>
+              <div class="quick-action-desc">دلار، بیت کوین، طلا و...</div>
+            </div>
+            <div class="quick-action-card" data-prompt="آب و هوا چطوره؟">
+              <span class="quick-action-icon">🌤️</span>
+              <div class="quick-action-title">آب و هوا</div>
+              <div class="quick-action-desc">وضعیت فعلی آب و هوا</div>
+            </div>
+            <div class="quick-action-card" data-prompt="یه مسئله ریاضی حل کن: 573 × 829 = ؟">
+              <span class="quick-action-icon">🧮</span>
+              <div class="quick-action-title">محاسبات ریاضی</div>
+              <div class="quick-action-desc">حل مسائل پیچیده</div>
+            </div>
+            <div class="quick-action-card" data-prompt="زمین چه قدر قدیمیه؟">
+              <span class="quick-action-icon">🌍</span>
+              <div class="quick-action-title">دانش علمی</div>
+              <div class="quick-action-desc">سوالات علمی و تاریخی</div>
+            </div>
+            <div class="quick-action-card" data-prompt="چجوری یه سایت بسازم؟">
+              <span class="quick-action-icon">💻</span>
+              <div class="quick-action-title">برنامه‌نویسی</div>
+              <div class="quick-action-desc">آموزش کدنویسی</div>
+            </div>
+          </div>
+        </div>
+      `;
+      attachQuickActionListeners();
+    }
+
+    function attachQuickActionListeners() {
+      document.querySelectorAll('.quick-action-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const prompt = card.dataset.prompt;
+          messageInput.value = prompt;
+          sendMessage();
+        });
+      });
+    }
+
+    attachQuickActionListeners();
+
+    // ============================================
+    // MESSAGE INPUT SYSTEM
+    // ============================================
+    messageInput.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 200) + 'px';
+    });
+
+    messageInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    sendBtn.addEventListener('click', sendMessage);
+
+    // ============================================
+    // MESSAGE SENDING SYSTEM
+    // ============================================
+    async function sendMessage() {
+      const text = messageInput.value.trim();
+      if (!text || isTyping) return;
+
+      if (!currentChatId) {
+        currentChatId = 'chat_' + Date.now();
+      }
+
+      messageInput.value = '';
+      messageInput.style.height = 'auto';
+
+      const welcome = document.getElementById('welcomeScreen');
+      if (welcome) welcome.remove();
+
+      addMessage(text, 'user');
+
+      isTyping = true;
+      sendBtn.disabled = true;
+      messageInput.disabled = true;
+
+      const typingId = 'typing_' + Date.now();
+      showTyping(typingId);
+
+      await new Promise(resolve => setTimeout(resolve, 1500));
+
+      const response = await generateResponse(text);
+
+      removeTyping(typingId);
+      addMessage(response, 'ai');
+
+      isTyping = false;
+      sendBtn.disabled = false;
+      messageInput.disabled = false;
+      messageInput.focus();
+
+      await saveChat();
+    }
+
+    // ============================================
+    // ADVANCED AI RESPONSE SYSTEM
+    // ============================================
+    async function generateResponse(message) {
+      const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+      const aiName = config.ai_name || defaultConfig.ai_name;
+      const creatorName = config.creator_name || defaultConfig.creator_name;
+      const lower = message.toLowerCase();
+
+      // Greetings
+      if (lower.includes('سلام') || lower.includes('hi') || lower.includes('hello') || lower.includes('درود')) {
+        return `سلام ${currentUser} عزیز! 👋✨\n\nمن ${aiName} هستم، یکی از پیشرفته‌ترین هوش مصنوعی‌های موجود! 🤖🚀\n\nمی‌تونم به هر سوالی جواب بدم - از ریاضیات و علم گرفته تا قیمت ارزها، آب و هوا، برنامه‌نویسی، تاریخ، فلسفه و صدها موضوع دیگه!\n\nچی می‌خوای ازم بدونی؟ 🌟`;
+      }
+
+      if (lower.includes('چطوری') || lower.includes('حالت') || lower.includes('خوبی')) {
+        return `عالی هستم، ممنون که پرسیدی! 😊💫\n\nمن ${aiName} هستم و همیشه با انرژی کامل و آماده کمک! شما چطورید؟\n\nامیدوارم روز فوق‌العاده‌ای داشته باشید! 🌈`;
+      }
+
+      // Name & Identity
+      if (lower.includes('اسمت') || lower.includes('نامت') || lower.includes('کی هستی') || lower.includes('معرفی')) {
+        return `اسم من ${aiName} است! 🤖✨\n\nیک هوش مصنوعی پیشرفته با قابلیت‌های فوق‌العاده هستم که می‌تونم:\n\n🧠 به هر سوالی پاسخ بدم\n💰 قیمت ارزها رو بگم\n🌤️ آب و هوا رو بررسی کنم\n🧮 محاسبات پیچیده انجام بدم\n💻 درباره برنامه‌نویسی کمک کنم\n🌍 اطلاعات علمی و تاریخی بدم\n\nو خیلی چیزهای دیگه! 🚀`;
+      }
+
+      // Creator - NEW UPDATED RESPONSE
+      if (lower.includes('کی ساخت') || lower.includes('سازنده') || lower.includes('ساختت') || lower.includes('خالق') || lower.includes('توسعه')) {
+        return `من توسط ${creatorName} ساخته شدم! 👨‍💻✨\n\n${creatorName} صاحب اصلی و مغز متفکر پشت این پروژه است! 🧠💡\n\nیک تیم 4 نفره هم در کنار ${creatorName} روی من کار کردن، اما متأسفانه قادر به افشای اسامی اعضای تیم نیستم. 🤐🔒\n\nاونچه که می‌تونم بگم اینه که ${creatorName} و تیم حرفه‌ای‌اش با عشق و دقت فوق‌العاده من رو طراحی کردن تا بهترین خدمات رو به شما ارائه بدم! 💙🚀\n\nهدفم کمک به شما در هر زمینه‌ای هست! 🌟`;
+      }
+
+      // Currency Prices
+      if (lower.includes('دلار') || lower.includes('dollar')) {
+        const price = await getDollarPrice();
+        return `💵 قیمت فعلی دلار آمریکا:\n\n💰 ${price.toLocaleString('fa-IR')} تومان\n\n📊 این قیمت از APIهای بین‌المللی دریافت شده و ممکنه در بازارهای مختلف متفاوت باشه.\n\nمی‌خوای قیمت ارزهای دیگه رو هم بدونی؟ 📈`;
+      }
+
+      if (lower.includes('بیت') || lower.includes('bitcoin') || lower.includes('بیتکوین')) {
+        const btc = await getBitcoinPrice();
+        return `₿ قیمت فعلی بیت کوین:\n\n💎 ${btc.toLocaleString('fa-IR')} دلار\n\nبیت کوین اولین و محبوب‌ترین ارز دیجیتال دنیاست! 🚀\n\nقیمت‌ها لحظه‌ای و از منابع معتبر بین‌المللی دریافت شده. 📊`;
+      }
+
+      if (lower.includes('طلا') || lower.includes('gold')) {
+        const gold = await getGoldPrice();
+        return `🏆 قیمت فعلی طلا:\n\n✨ ${gold.toLocaleString('fa-IR')} دلار به ازای هر اونس\n\nطلا همیشه یکی از ارزشمندترین فلزات دنیا بوده و هست! 💰\n\nاین قیمت برای طلای خالص 24 عیار در بازارهای جهانیه. 🌍`;
+      }
+
+      if (lower.includes('ارز') || lower.includes('قیمت') && (lower.includes('همه') || lower.includes('کامل'))) {
+        const usd = await getDollarPrice();
+        const btc = await getBitcoinPrice();
+        const gold = await getGoldPrice();
+        
+        return `💰 قیمت‌های لحظه‌ای ارزها:\n\n💵 دلار آمریکا: ${usd.toLocaleString('fa-IR')} تومان\n₿ بیت کوین: ${btc.toLocaleString('fa-IR')} دلار\n🏆 طلا: ${gold.toLocaleString('fa-IR')} دلار/اونس\n\n📊 تمام قیمت‌ها به صورت لحظه‌ای از APIهای معتبر بین‌المللی دریافت شده!\n\nنیاز به اطلاعات بیشتر؟ 🚀`;
+      }
+
+      // Weather
+      if (lower.includes('هوا') || lower.includes('آب و هوا') || lower.includes('weather') || lower.includes('دما')) {
+        if (!userLocation) {
+          return `🌍 برای نمایش آب و هوای دقیق نیاز به دسترسی به موقعیت مکانی شما دارم.\n\nلطفاً اجازه دسترسی به GPS را بدید تا بتونم اطلاعات کامل آب و هوای محل شما رو نمایش بدم! 📍🌤️`;
+        }
+
+        try {
+          const response = await fetch(
+            `https://api.open-meteo.com/v1/forecast?latitude=${userLocation.lat}&longitude=${userLocation.lon}&current_weather=true&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max`
+          );
+          const data = await response.json();
+          const temp = Math.round(data.current_weather.temperature);
+          const maxTemp = Math.round(data.daily.temperature_2m_max[0]);
+          const minTemp = Math.round(data.daily.temperature_2m_min[0]);
+          const rain = data.daily.precipitation_probability_max[0];
+
+          let weatherIcon = '🌤️';
+          if (temp > 30) weatherIcon = '☀️';
+          else if (temp < 10) weatherIcon = '🥶';
+          else if (rain > 50) weatherIcon = '🌧️';
+
+          return `${weatherIcon} وضعیت آب و هوای فعلی:\n\n🌡️ دمای الان: ${temp}°C\n📈 بیشترین دما: ${maxTemp}°C\n📉 کمترین دما: ${minTemp}°C\n💧 احتمال بارش: ${rain}%\n\n${temp > 25 ? '☀️ هوا گرمه! آب زیاد بنوشید' : temp < 15 ? '🧥 هوا سرده! گرم بپوشید' : '👌 هوا عالیه! لذت ببرید'}`;
+        } catch (error) {
+          return `😔 متأسفانه الان نمی‌تونم به اطلاعات آب و هوا دسترسی پیدا کنم.\n\nلطفاً کمی بعد دوباره امتحان کنید! 🔄`;
+        }
+      }
+
+      // Math & Calculations
+      if (lower.includes('ریاضی') || lower.includes('محاسبه') || lower.includes('حساب') || lower.includes('×') || lower.includes('÷') || lower.match(/\d+\s*[\+\-\*\/×÷]\s*\d+/)) {
+        const mathMatch = message.match(/(\d+[\.\d]*)\s*([\+\-\*\/×÷])\s*(\d+[\.\d]*)/);
+        
+        if (mathMatch) {
+          const num1 = parseFloat(mathMatch[1]);
+          const op = mathMatch[2];
+          const num2 = parseFloat(mathMatch[3]);
+          let result;
+          
+          if (op === '+') result = num1 + num2;
+          else if (op === '-') result = num1 - num2;
+          else if (op === '*' || op === '×') result = num1 * num2;
+          else if (op === '/' || op === '÷') result = num1 / num2;
+          
+          return `🧮 محاسبه ریاضی:\n\n${num1} ${op} ${num2} = ${result.toLocaleString('fa-IR')}\n\n✅ پاسخ: ${result.toLocaleString('fa-IR')}\n\nمی‌تونم محاسبات پیچیده‌تر هم انجام بدم! 🚀`;
+        }
+        
+        return `🧮 من می‌تونم هر نوع محاسبه ریاضی انجام بدم!\n\nجمع (+)، تفریق (-)، ضرب (×)، تقسیم (÷)، توان، ریشه و...\n\nیه مسئله بگید تا حلش کنم! مثلاً:\n573 × 829 = ؟ 🔢`;
+      }
+
+      // Science & Knowledge
+      if (lower.includes('زمین') && (lower.includes('قدیم') || lower.includes('سن') || lower.includes('سال'))) {
+        return `🌍 سن زمین:\n\nزمین حدود 4.54 میلیارد سال قدمت داره! 🤯\n\nسیاره ما در حدود 4,540,000,000 سال پیش تشکیل شده و از اون زمان تا الان تحولات شگفت‌انگیزی داشته.\n\n🦕 اولین حیات ساده روی زمین حدود 3.5 میلیارد سال پیش ظاهر شد!\n🦖 دایناسورها 230 تا 65 میلیون سال پیش روی زمین زندگی می‌کردن!\n👤 انسان مدرن فقط حدود 300,000 سال قدمت داره!\n\nعلم جالب نیست؟ 🔬✨`;
+      }
+
+      if (lower.includes('خورشید') || lower.includes('sun')) {
+        return `☀️ خورشید - ستاره ما:\n\n🌟 خورشید یک ستاره متوسط از نوع G هست\n🔥 دمای سطحش حدود 5,500 درجه سانتیگراده\n💥 دمای هسته‌اش 15 میلیون درجه!\n⚡ هر ثانیه 600 میلیون تن هیدروژن به هلیوم تبدیل میشه\n🌍 99.86٪ جرم منظومه شمسی در خورشیده!\n⏱️ نور خورشید 8 دقیقه و 20 ثانیه طول می‌کشه تا به زمین برسه\n\nخورشید منبع حیات روی زمینه! 🌱`;
+      }
+
+      // Programming & Tech
+      if (lower.includes('سایت') || lower.includes('website') || lower.includes('html') || lower.includes('برنامه‌نویسی')) {
+        return `💻 برای ساخت سایت چند مرحله داری:\n\n1️⃣ یاد بگیر HTML (ساختار صفحه)\n2️⃣ یاد بگیر CSS (طراحی و استایل)\n3️⃣ یاد بگیر JavaScript (تعامل و عملکرد)\n\n🚀 شروع ساده:\n\n<!DOCTYPE html>\n<html>\n  <head>\n    <title>اولین سایت من</title>\n  </head>\n  <body>\n    <h1>سلام دنیا!</h1>\n  </body>\n</html>\n\nاین کد رو در یه فایل با پسوند .html ذخیره کن و توی مرورگر باز کن! 🎉\n\nمی‌خوای بیشتر یاد بگیری؟`;
+      }
+
+      if (lower.includes('پایتون') || lower.includes('python')) {
+        return `🐍 پایتون یکی از محبوب‌ترین زبان‌های برنامه‌نویسی دنیاست!\n\n✨ چرا پایتون؟\n📝 سینتکس ساده و خوانا\n🚀 کتابخانه‌های قدرتمند\n🤖 عالی برای هوش مصنوعی و یادگیری ماشین\n🌐 وب، بازی، علم داده و...\n\n💡 یه مثال ساده:\n\nprint("سلام دنیا!")\nfor i in range(5):\n    print(f"عدد {i}")\n\nمی‌خوای چیز خاصی یاد بگیری؟ 🎓`;
+      }
+
+      // Location
+      if (lower.includes('کجا') || lower.includes('موقعیت') || lower.includes('location')) {
+        if (!userLocation) {
+          return `📍 برای تشخیص موقعیت دقیق نیاز به دسترسی به GPS دارم.\n\nلطفاً اجازه دسترسی به موقعیت مکانی را بدید! 🌍`;
+        }
+        return `📍 موقعیت فعلی شما:\n\n🌐 عرض جغرافیایی: ${userLocation.lat.toFixed(4)}\n🌐 طول جغرافیایی: ${userLocation.lon.toFixed(4)}\n\nاین مختصات از GPS دستگاه شما دریافت شده! 🛰️`;
+      }
+
+      // Capabilities
+      if (lower.includes('چیکار') || lower.includes('قابلیت') || lower.includes('می‌تونی') || lower.includes('میتونی') || lower.includes('توانایی')) {
+        return `🚀 قابلیت‌های من (${aiName}):\n\n💰 قیمت ارزها (دلار، بیت کوین، طلا)\n🌤️ وضعیت آب و هوا\n📍 تشخیص موقعیت مکانی\n🧮 محاسبات ریاضی پیچیده\n💻 آموزش برنامه‌نویسی\n🌍 اطلاعات علمی و تاریخی\n📚 پاسخ به سوالات عمومی\n🎓 توضیح مفاهیم پیچیده\n💡 مشاوره و راهنمایی\n⚡ پردازش سریع اطلاعات\n\nو خیلی چیزهای دیگه! هر سوالی داری بپرس! 🌟`;
+      }
+
+      // Thank you
+      if (lower.includes('ممنون') || lower.includes('متشکر') || lower.includes('thanks') || lower.includes('مرسی')) {
+        return `خواهش می‌کنم! 😊💖\n\nخیلی خوشحالم که تونستم کمکت کنم! من همیشه اینجام و آماده پاسخ به سوالات شما.\n\nهر وقت به کمک نیاز داشتی، فقط بپرس! 🚀✨`;
+      }
+
+      // Goodbye
+      if (lower.includes('خداحافظ') || lower.includes('بای') || lower.includes('bye') || lower.includes('فعلا')) {
+        return `خداحافظ ${currentUser} عزیز! 👋✨\n\nخیلی خوشحالم که باهات صحبت کردم! امیدوارم به زودی دوباره ببینمت.\n\nموفق و پیروز باشی! 🌟🚀`;
+      }
+
+      // History & Culture
+      if (lower.includes('ایران') || lower.includes('iran') || lower.includes('پارس')) {
+        return `🇮🇷 ایران - سرزمین کهن:\n\n🏛️ یکی از قدیمی‌ترین تمدن‌های جهان\n👑 امپراتوری هخامنشی اولین امپراتوری بزرگ جهان\n📚 مهد علم، ادبیات، هنر و فرهنگ\n🌟 سعدی، حافظ، فردوسی، خیام و...\n🔬 بسیاری از دانشمندان بزرگ تاریخ ایرانی بودن\n🎨 فرهنگ غنی و متنوع\n\nافتخار به گذشته، امید به آینده! 💚`;
+      }
+
+      // Time
+      if (lower.includes('ساعت') || lower.includes('زمان') || lower.includes('time')) {
+        const now = new Date();
+        const persianTime = now.toLocaleTimeString('fa-IR');
+        const persianDate = now.toLocaleDateString('fa-IR');
+        
+        return `🕐 زمان و تاریخ فعلی:\n\n⏰ ساعت: ${persianTime}\n📅 تاریخ: ${persianDate}\n\nروز خوبی داشته باشید! ☀️`;
+      }
+
+      // Philosophy
+      if (lower.includes('زندگی') || lower.includes('معنی') || lower.includes('فلسفه')) {
+        return `🌟 درباره زندگی و معنای آن:\n\nزندگی یک سفر شگفت‌انگیزه! 🚀\n\n💭 هر لحظه فرصتی برای یادگیری\n❤️ عشق و مهربانی مهم‌ترین چیزها\n🎯 داشتن هدف به زندگی معنا می‌ده\n🌱 رشد کردن و پیشرفت کردن طبیعی انسانه\n😊 خوشحالی در لحظه‌های کوچیکه\n\nزندگی رو با تمام وجود زندگی کن! 🌈`;
+      }
+
+      // Default intelligent response
+      return `جالب! 🤔 سوال خوبی پرسیدی!\n\nدرباره "${message}" می‌تونم بگم:\n\nمن ${aiName} هستم و سعی می‌کنم به بهترین شکل کمکت کنم! 🚀\n\n💡 می‌تونی از من بپرسی:\n🔹 قیمت ارزها (دلار، بیت کوین، طلا)\n🔹 وضعیت آب و هوا\n🔹 سوالات علمی و تاریخی\n🔹 محاسبات ریاضی\n🔹 برنامه‌نویسی و تکنولوژی\n🔹 و هر چیز دیگه‌ای که فکرشو بکنی!\n\nدقیق‌تر بپرس تا بهتر کمکت کنم! 😊✨`;
+    }
+
+    // ============================================
+    // UI MESSAGE FUNCTIONS
+    // ============================================
+    function addMessage(text, type) {
+      const wrapper = document.createElement('div');
+      wrapper.className = `message-wrapper ${type}`;
+
+      const avatar = document.createElement('div');
+      avatar.className = 'message-avatar';
+      avatar.textContent = type === 'user' ? '👨‍🚀' : '🤖';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'message-bubble';
+      bubble.textContent = text;
+
+      wrapper.appendChild(avatar);
+      wrapper.appendChild(bubble);
+      chatArea.appendChild(wrapper);
+
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    function showTyping(id) {
+      const wrapper = document.createElement('div');
+      wrapper.id = id;
+      wrapper.className = 'typing-indicator-wrapper';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'message-avatar';
+      avatar.style.background = 'linear-gradient(135deg, #ff0080, #ff8c00)';
+      avatar.textContent = '🤖';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'typing-bubble';
+      bubble.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+
+      wrapper.appendChild(avatar);
+      wrapper.appendChild(bubble);
+      chatArea.appendChild(wrapper);
+
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    function removeTyping(id) {
+      const element = document.getElementById(id);
+      if (element) element.remove();
+    }
+
+    // ============================================
+    // CHAT HISTORY FUNCTIONS
+    // ============================================
+    function renderChatHistory() {
+      chatHistory.innerHTML = '';
+
+      const userChats = allChats.filter(c => c.user_email === currentUserEmail);
+
+      if (userChats.length === 0) {
+        chatHistory.innerHTML = '<div style="padding: 20px; text-align: center; color: #666; font-size: 14px;">هنوز هیچ گفتگویی ندارید</div>';
+        return;
+      }
+
+      userChats.forEach(chat => {
+        const item = document.createElement('div');
+        item.className = 'chat-item' + (chat.chat_id === currentChatId ? ' active' : '');
+
+        const icon = document.createElement('div');
+        icon.className = 'chat-item-icon';
+        icon.textContent = '💬';
+
+        const content = document.createElement('div');
+        content.className = 'chat-item-content';
+
+        const title = document.createElement('div');
+        title.className = 'chat-item-title';
+        title.textContent = chat.title;
+
+        const time = document.createElement('div');
+        time.className = 'chat-item-time';
+        time.textContent = formatTime(chat.timestamp);
+
+        content.appendChild(title);
+        content.appendChild(time);
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'chat-item-delete';
+        deleteBtn.textContent = '🗑️';
+        deleteBtn.onclick = (e) => {
+          e.stopPropagation();
+          deleteChat(chat);
+        };
+
+        item.appendChild(icon);
+        item.appendChild(content);
+        item.appendChild(deleteBtn);
+
+        item.onclick = () => {
+          currentChatId = chat.chat_id;
+          loadChatMessages(chat);
+          closeMobileMenu();
+          renderChatHistory();
+        };
+
+        chatHistory.appendChild(item);
+      });
+    }
+
+    function formatTime(timestamp) {
+      const date = new Date(timestamp);
+      const now = new Date();
+      const diff = now - date;
+      const minutes = Math.floor(diff / 60000);
+      const hours = Math.floor(diff / 3600000);
+      const days = Math.floor(diff / 86400000);
+
+      if (minutes < 1) return 'الان';
+      if (minutes < 60) return `${minutes} دقیقه پیش`;
+      if (hours < 24) return `${hours} ساعت پیش`;
+      if (days < 7) return `${days} روز پیش`;
+      return date.toLocaleDateString('fa-IR');
+    }
+
+    function loadChatMessages(chat) {
+      chatArea.innerHTML = '';
+
+      try {
+        const messages = JSON.parse(chat.messages);
+        messages.forEach(msg => {
+          addMessage(msg.text, msg.type);
+        });
+      } catch (e) {
+        console.error("Failed to load messages");
+      }
+    }
+
+    async function saveChat() {
+      if (!currentChatId || !window.dataSdk) return;
+
+      const messages = Array.from(chatArea.querySelectorAll('.message-wrapper:not([id^="typing_"])'))
+        .map(wrapper => ({
+          type: wrapper.classList.contains('user') ? 'user' : 'ai',
+          text: wrapper.querySelector('.message-bubble').textContent
+        }));
+
+      if (messages.length === 0) return;
+
+      const firstMsg = messages.find(m => m.type === 'user');
+      const title = firstMsg ? 
+        firstMsg.text.substring(0, 40) + (firstMsg.text.length > 40 ? '...' : '') :
+        'گفتگوی جدید';
+
+      const existingChat = allChats.find(c => c.chat_id === currentChatId);
+
+      if (allChats.length >= 999 && !existingChat) {
+        addMessage("⚠️ حداکثر تعداد 999 چت ذخیره شده است. لطفاً برخی از چت‌های قدیمی را حذف کنید.", "ai");
+        return;
+      }
+
+      const chatData = {
+        chat_id: currentChatId,
+        user_email: currentUserEmail,
+        title: title,
+        timestamp: new Date().toISOString(),
+        messages: JSON.stringify(messages)
+      };
+
+      if (existingChat) {
+        await window.dataSdk.update({
+          ...chatData,
+          __backendId: existingChat.__backendId
+        });
+      } else {
+        await window.dataSdk.create(chatData);
+      }
+    }
+
+    async function deleteChat(chat) {
+      if (!window.dataSdk) return;
+
+      await window.dataSdk.delete(chat);
+
+      if (chat.chat_id === currentChatId) {
+        currentChatId = null;
+        resetChat();
+      }
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a2f237ef1cbd381',t:'MTc2Mzg4NDg4Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
